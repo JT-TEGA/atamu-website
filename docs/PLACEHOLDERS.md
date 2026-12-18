@@ -24,7 +24,7 @@ Running list, kept up to date through discovery and build. Tick each one when th
 
 ## Media
 - [ ] Hi-res original logo (working logo is an AI redraw, needs client OK)
-- [ ] Real photos to replace placeholder images
+- [ ] Real photos to replace placeholder images (7 AI scenes now served from Cloudinary `atamu/placeholders/*`, listed in `src/content/images.ts`)
 - [ ] Which YouTube videos to embed
 
 ## Language
