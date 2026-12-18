@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   Atamu design tokens (PRD §8). Change values here, not in components.
+   ------------------------------------------------------------------ */
+@theme {
+  /* Colour */
+  --color-cream: #fff4ea;
+  --color-cream-deep: #f6e7d8;
+  --color-ink: #1f1d1c;
+  --color-ink-soft: #4a4542;
+  --color-teal-950: #0b3638;
+  --color-teal-900: #0e4446;
+  --color-teal-700: #0a6f73;
+  --color-teal-400: #55a6a2;
+  --color-sky: #3fb5dd;
+  --color-coral-600: #c8322a;
+  --color-coral-700: #a8271f;
+  --color-coral-400: #d95d59;
+  --color-coral-200: #ff8a72;
+  --color-line: rgb(31 29 28 / 0.12);
+  --color-line-light: rgb(255 244 234 / 0.16);
+
+  /* Type families (wired to next/font variables in layout.tsx) */
+  --font-display: var(--font-instrument-serif), "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-label: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+
+  /* Type scale (mobile → desktop) */
+  --text-display-xl: clamp(5rem, 22vw, 22rem);
+  --text-display-xl--line-height: 0.85;
+  --text-h1: clamp(3rem, 1.6rem + 6vw, 6.5rem);
+  --text-h1--line-height: 0.95;
+  --text-h2: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  --text-h2--line-height: 1;
+  --text-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-h3--line-height: 1.1;
+  --text-body-l: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-body-l--line-height: 1.6;
+  --text-label: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-label--line-height: 1.2;
+  --text-quote: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+  --text-quote--line-height: 1.15;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+
+  /* Shadows */
+  --shadow-float: 0 30px 60px -20px rgb(11 54 56 / 0.35);
+  --shadow-card: 0 10px 30px -12px rgb(31 29 28 / 0.18);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-3: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-coral-200);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal-700);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-cream);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1320px] px-5 md:px-10 lg:px-16;
+  }
+
+  .kicker {
+    @apply font-label text-label font-semibold tracking-[0.16em] uppercase;
+  }
+
+  /* Film grain for dark chapters and the hero backdrop */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Lenis (desktop smooth scroll) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Elements revealed by GSAP start hidden only when JS + motion are available. */
+html.js-motion [data-reveal] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

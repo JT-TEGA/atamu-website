@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Atamu Social Club of Nigeria website
 
-## Getting Started
+Marketing and recruitment site for the Atamu Social Club of Nigeria (Urhobo socio-cultural club, Lagos, founded 1991).
 
-First, run the development server:
+- **Spec:** [`docs/PRD.md`](docs/PRD.md) is the single source of truth
+- **Design:** [`docs/DESIGN-DIRECTION.md`](docs/DESIGN-DIRECTION.md)
+- **Content still to replace:** [`docs/PLACEHOLDERS.md`](docs/PLACEHOLDERS.md), or run `npm run placeholders`
 
+## Stack
+Next.js (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger + Flip · Lenis · Zod · Resend (M5) · Vercel
+
+## Run locally
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in values (forms need them from M5)
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run build` | Production build |
+| `npm run check` | Type check + lint (run before every push) |
+| `npm run format` | Prettier |
+| `npm run placeholders` | Lists every placeholder still to replace |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
+All content lives in `src/content/` as typed files, validated with Zod at build time:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| File | Content |
+|---|---|
+| `site.ts` | Name, vision, mission, contacts, socials |
+| `images.ts` | Every image on the site (swap placeholders here) |
+| `programmes.ts` | What We Do |
+| `history.ts` | The Atamu Book chapters |
+| `places.ts` | Map hotspots |
+| `events.ts` | Events, news and the featured countdown |
+| `people.ts` | EXCO, founders, past presidents, patrons |
+| `voices.ts` | Member quotes |
 
-## Learn More
+Edit → `npm run check` → push to `main` → Vercel deploys.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Styleguide
+`/styleguide` shows the design tokens. It is hidden in production.
