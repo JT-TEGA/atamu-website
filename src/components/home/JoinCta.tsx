@@ -3,6 +3,7 @@ import { whatsappLink } from "@/lib/nav";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { PatternBand } from "@/components/ui/PatternBand";
+import { Bead } from "./TravellingBead";
 
 /** Closing call to action. The travelling bead (M3) lands on the Join button. */
 export function JoinCta() {
@@ -10,6 +11,13 @@ export function JoinCta() {
     <section aria-labelledby="join-cta-title" className="pb-24 md:pb-32">
       <PatternBand />
       <Reveal className="container-site pt-20 text-center md:pt-32">
+        <div
+          data-reveal
+          data-bead-anchor="join"
+          className="mx-auto mb-6 flex h-8 w-8 items-center justify-center"
+        >
+          <Bead staticBead />
+        </div>
         <p data-reveal className="kicker text-coral-600">
           Membership
         </p>
@@ -21,7 +29,7 @@ export function JoinCta() {
           Atamu. Tell us about yourself and we&apos;ll be in touch.
         </p>
         <div data-reveal className="mt-10 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/join" arrow data-bead-target="join">
+          <ButtonLink href="/join" arrow>
             Join Atamu
           </ButtonLink>
           <ButtonLink

@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { site } from "@/content/site";
 import { img } from "@/content/images";
 import { ButtonLink } from "@/components/ui/Button";
+import { Bead } from "./TravellingBead";
 import { gsap, useGSAP, prefersReducedMotion, registerGsap } from "@/lib/motion";
 
 const hero = img("hero");
@@ -118,7 +119,9 @@ export function HomeHero() {
               {site.pillars.map((p, i) => (
                 <li key={p}>
                   <span className="font-label text-coral-200 block text-sm">#0{i + 1}</span>
-                  <span className="text-cream text-[0.8rem] font-medium break-words sm:text-base">{p}</span>
+                  <span className="text-cream text-[0.8rem] font-medium break-words sm:text-base">
+                    {p}
+                  </span>
                 </li>
               ))}
             </ol>
@@ -141,6 +144,13 @@ export function HomeHero() {
                   className="object-cover object-[50%_35%]"
                 />
               </div>
+              <span
+                data-bead-anchor="hero"
+                data-bead-corner="tl"
+                className="absolute inset-0"
+                aria-hidden="true"
+              />
+              <Bead staticBead className="absolute top-5 left-5 z-[2]" />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b3638]/50 via-transparent to-transparent md:bg-gradient-to-r md:from-[#0b3638]/40" />
             </div>
           </div>

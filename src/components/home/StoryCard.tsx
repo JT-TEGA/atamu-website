@@ -6,7 +6,11 @@ import type { Programme } from "@/content/schema";
 export function StoryCard({ programme, priority }: { programme: Programme; priority?: boolean }) {
   return (
     <article data-reveal className="group relative flex flex-col">
-      <div className="bg-cream-deep relative aspect-[4/5] overflow-hidden rounded-md">
+      <div
+        data-bead-anchor={programme.slug}
+        data-bead-corner="tr"
+        className="bg-cream-deep relative aspect-[4/5] overflow-hidden rounded-md"
+      >
         <Image
           src={programme.image.src}
           alt={programme.image.alt}
