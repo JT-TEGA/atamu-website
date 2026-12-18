@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 export const metadata: Metadata = {
   title: "Privacy",
   description:
-    "How the Atamu Social Club of Nigeria handles the details you send through this website.",
+    "How the Atamu Social Club of Nigeria handles the details you send through the Join and Partner forms on this website, who sees them and your rights.",
 };
 
 const sections = [

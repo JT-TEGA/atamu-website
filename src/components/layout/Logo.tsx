@@ -4,11 +4,7 @@ import clsx from "clsx";
 
 export function Logo({ light, className }: { light?: boolean; className?: string }) {
   return (
-    <Link
-      href="/"
-      aria-label="Atamu Social Club of Nigeria, home"
-      className={clsx("flex items-center gap-3", className)}
-    >
+    <Link href="/" className={clsx("flex items-center gap-3", className)}>
       <Image
         src="/brand/atamu-logo.png"
         alt=""
@@ -26,6 +22,7 @@ export function Logo({ light, className }: { light?: boolean; className?: string
           Social Club of Nigeria
         </span>
       </span>
+      <span className="sr-only">, home</span>
     </Link>
   );
 }

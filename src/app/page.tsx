@@ -8,11 +8,33 @@ import { Voices } from "@/components/home/Voices";
 import { ExcoTeaser } from "@/components/home/ExcoTeaser";
 import { JoinCta } from "@/components/home/JoinCta";
 import { TravellingBead } from "@/components/home/TravellingBead";
+import { site } from "@/content/site";
+import { siteUrl } from "@/lib/url";
+
+const ngoJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  name: site.name,
+  alternateName: "Atamu",
+  slogan: site.tagline,
+  description: site.mission,
+  foundingDate: "1991",
+  foundingLocation: { "@type": "Place", name: "Lagos, Nigeria" },
+  url: siteUrl,
+  logo: `${siteUrl}/brand/atamu-logo.png`,
+  email: site.contact.email,
+  telephone: site.contact.phoneHref,
+  sameAs: [site.socials.youtube, site.socials.facebook],
+};
 
 /** Home, scroll by scroll (docs/DESIGN-DIRECTION.md). */
 export default function HomePage() {
   return (
     <TravellingBead>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ngoJsonLd).replace(/</g, "\\u003c") }}
+      />
       <HomeHero />
       <WhatWeDo />
       <DarkChapter link={{ href: "/our-story", label: "Read our story" }} />

@@ -11,7 +11,7 @@ import { EventLists } from "./EventLists";
 export const metadata: Metadata = {
   title: "Events & News",
   description:
-    "The next Atamu retreat, plus news from past retreats, medical outreach and club events across Urhoboland.",
+    "Count down to the next Atamu annual retreat and add it to your calendar, plus news from past retreats, medical outreach and club events in Urhoboland.",
 };
 
 export default function EventsPage() {

@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// No runtime code generation: content is parsed in the browser too, and the
+// Content Security Policy doesn't allow 'unsafe-eval'.
+z.config({ jitless: true });
+
 /**
  * Content schemas (PRD §10). Every content file is parsed with these at
  * import time, so a typo in content fails `npm run build` instead of

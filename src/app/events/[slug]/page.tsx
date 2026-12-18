@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { events } from "@/content/events";
 import { formatDate } from "@/components/events/EventCard";
 import { StoryLink, ButtonLink } from "@/components/ui/Button";
+import { metaDescription } from "@/lib/seo";
 import { YouTubeLite } from "@/components/media/YouTubeLite";
 
 export function generateStaticParams() {
@@ -14,7 +15,12 @@ export async function generateMetadata(props: PageProps<"/events/[slug]">): Prom
   const { slug } = await props.params;
   const e = events.find((x) => x.slug === slug);
   if (!e) return {};
-  return { title: e.title, description: e.summary };
+  const description = metaDescription(e.summary, e.location ? `${e.location}.` : undefined);
+  return {
+    title: e.title,
+    description,
+    openGraph: { type: "article", title: e.title, description },
+  };
 }
 
 export default async function EventPage(props: PageProps<"/events/[slug]">) {
@@ -39,7 +45,7 @@ export default async function EventPage(props: PageProps<"/events/[slug]">) {
     <article className="pb-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <header className="container-site max-w-4xl pt-16 md:pt-24">
         <StoryLink href="/events">Back to events</StoryLink>

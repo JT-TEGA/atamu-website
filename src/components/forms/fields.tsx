@@ -139,12 +139,7 @@ export function ChipGroup({
   const gid = useId();
   const errId = `${gid}-error`;
   return (
-    <fieldset
-      className={className}
-      aria-describedby={errId}
-      aria-invalid={error ? true : undefined}
-      aria-required={optional ? undefined : true}
-    >
+    <fieldset className={className} aria-describedby={errId}>
       <legend className="mb-3 px-1 text-sm font-semibold">
         {legend}
         {optional ? (

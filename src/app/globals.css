@@ -169,6 +169,47 @@ html.bead-travel [data-bead-static] {
   visibility: hidden;
 }
 
+/* CSS-only entrances for above-the-fold content: they run at first paint,
+   without waiting for JavaScript, which keeps LCP fast. Delay via --d. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes word-up {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+.anim-rise,
+.anim-word,
+.anim-photo {
+  animation: rise 0.8s var(--ease-out-expo, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-word {
+  animation-name: word-up;
+}
+.anim-photo {
+  animation-name: photo-in;
+  animation-duration: 1.1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise,
+  .anim-word,
+  .anim-photo {
+    animation: none;
+  }
+}
+
 /* Elements revealed by GSAP start hidden only when JS + motion are available. */
 html.js-motion [data-reveal] {
   opacity: 0;

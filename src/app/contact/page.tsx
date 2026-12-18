@@ -7,7 +7,8 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Reach the Atamu Social Club of Nigeria by WhatsApp, phone or email.",
+  description:
+    "Reach the Atamu Social Club of Nigeria by WhatsApp, phone or email. Ask about membership, our programmes in Urhoboland or partnering with the club.",
 };
 
 export default function ContactPage() {
@@ -59,14 +60,14 @@ export default function ContactPage() {
 
         <div className="bg-cream-deep mt-6 grid gap-6 rounded-lg p-8 md:grid-cols-2">
           <div>
-            <p className="kicker text-coral-600">Where we meet</p>
+            <p className="kicker text-coral-700">Where we meet</p>
             <p className="font-display text-h3 mt-2">{site.contact.address ?? "Lagos, Nigeria"}</p>
             <p className="text-ink-soft mt-2">
               Meeting details are shared with members and applicants on request.
             </p>
           </div>
           <div>
-            <p className="kicker text-coral-600">Follow us</p>
+            <p className="kicker text-coral-700">Follow us</p>
             <ul className="mt-3 flex gap-4">
               <li>
                 <a

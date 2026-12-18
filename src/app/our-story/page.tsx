@@ -28,7 +28,10 @@ export default function OurStoryPage() {
         intro="Atamu began in 1991 as a club for young Urhobo professionals in Lagos: apolitical, ambitious and loyal to home. This is our story so far."
       />
 
-      <section aria-label="The Atamu Book" className="container-site pb-24">
+      <section aria-labelledby="book-title" className="container-site pb-24">
+        <h2 id="book-title" className="sr-only">
+          The Atamu Book
+        </h2>
         <AtamuBook chapters={chapters} />
       </section>
 

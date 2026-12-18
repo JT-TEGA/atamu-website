@@ -9,7 +9,7 @@ import { PatternBand } from "@/components/ui/PatternBand";
 export const metadata: Metadata = {
   title: "Leadership",
   description:
-    "Meet the executive committee of the Atamu Social Club of Nigeria, our founders, past presidents and patrons.",
+    "Meet the executive committee of the Atamu Social Club of Nigeria, plus the founders who started it in 1991, our past presidents and our patrons.",
 };
 
 function NameList({ id, title, people }: { id: string; title: string; people: Person[] }) {

@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/url";
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Manrope, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
@@ -19,7 +20,7 @@ const display = Instrument_Serif({
 const sans = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  // Variable font: one file covers every weight.
   display: "swap",
 });
 
@@ -29,8 +30,6 @@ const label = Barlow_Condensed({
   weight: ["500", "600", "700"],
   display: "swap",
 });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -82,7 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
         </SmoothScroll>
         <ClickTracker />
-        {process.env.NODE_ENV === "production" && <Analytics />}
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );
