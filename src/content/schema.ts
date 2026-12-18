@@ -103,6 +103,9 @@ export const event = z.object({
   end: z.string().datetime({ offset: true }).optional(),
   location: z.string(),
   summary: z.string(),
+  /** Article body, one string per paragraph. */
+  body: z.array(z.string()).optional(),
+  source: z.object({ label: z.string(), url: z.string().url() }).optional(),
   image: imageRef,
   featured: z.boolean().optional(),
   placeholder: z.boolean().optional(),

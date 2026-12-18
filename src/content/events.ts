@@ -28,6 +28,14 @@ export const events = z
       location: "Gordon Resort Hotel, McCarthy Beach, Abraka",
       summary:
         "A retreat built around positive impact in Urhobo communities, with a free medical outreach in Eku and support for displaced families from Okuama.",
+      body: [
+        "Members returned to Abraka for the club's 12th Annual Retreat, from 27 to 30 June 2024, under the theme “Positive Impact”.",
+        "During the retreat the club ran a free medical outreach in Eku, paid a courtesy visit to the President General of Eku, and donated a live cow to families displaced from Okuama and sheltering at the Ewu camp.",
+      ],
+      source: {
+        label: "Standard News, 11 July 2024",
+        url: "https://standardnews.com.ng/2024/07/11/atamu-social-club-donates-live-cow-to-okuama-idps-hosts-free-medical-outreach-in-eku-during-12th-annual-retreat-focused-on-positive-impact-in-urhobo-communities/",
+      },
       image: img("retreat"),
     },
     {
@@ -38,6 +46,14 @@ export const events = z
       location: "Eku, Delta State",
       summary:
         "Blood pressure, eye and blood checks, with free eyeglasses and drugs for the people of Eku.",
+      body: [
+        "On 28 June 2024, as part of the 12th Annual Retreat, Atamu ran a free medical outreach for the people of Eku.",
+        "Volunteers offered blood pressure, eye and blood checks, and gave out free eyeglasses and drugs.",
+      ],
+      source: {
+        label: "Standard News, 11 July 2024",
+        url: "https://standardnews.com.ng/2024/07/11/atamu-social-club-donates-live-cow-to-okuama-idps-hosts-free-medical-outreach-in-eku-during-12th-annual-retreat-focused-on-positive-impact-in-urhobo-communities/",
+      },
       image: img("outreach"),
     },
     {
@@ -49,6 +65,14 @@ export const events = z
       location: "Gordon Hotel & Resort, McCarthy Beach, Abraka",
       summary:
         "“Industrialising Urhobo Land Through Entertainment & Tourism”, with Prof. Sunny Awhefeada, a medical outreach and the 7th Finishing School.",
+      body: [
+        "The 11th Annual Retreat ran from 24 to 28 May 2023 at McCarthy Beach, Abraka, under the theme “Ekpobaro 2023: Industrialising Urhobo Land Through Entertainment & Tourism”, with Prof. Sunny Awhefeada as guest speaker.",
+        "The retreat also included a free medical outreach and the 7th edition of the club's finishing school, which taught website design and digital marketing to young people.",
+      ],
+      source: {
+        label: "Standard News, 4 May 2023",
+        url: "https://standardnews.com.ng/2023/05/04/atamu-social-club-elects-new-executives-and-plans-11th-annual-retreat/",
+      },
       image: img("finishing"),
     },
     {

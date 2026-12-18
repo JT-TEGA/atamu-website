@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import type { AtamuEvent } from "@/content/schema";
 import { googleCalendarUrl } from "@/lib/calendar";
@@ -73,12 +74,12 @@ export function FlipCountdown({ event, siteUrl }: Props) {
     return (
       <div className="text-center">
         <p className="text-h3 text-cream">Next retreat: date to be announced.</p>
-        <a
+        <Link
           href="/join"
           className="kicker text-coral-200 mt-6 inline-block underline underline-offset-4"
         >
           Get notified
-        </a>
+        </Link>
       </div>
     );
   }
@@ -90,12 +91,12 @@ export function FlipCountdown({ event, siteUrl }: Props) {
     return (
       <div className="text-center">
         <p className="text-h3 text-cream">The {event.title} has happened. Next date coming soon.</p>
-        <a
+        <Link
           href="/events"
           className="kicker text-coral-200 mt-6 inline-block underline underline-offset-4"
         >
           See the news
-        </a>
+        </Link>
       </div>
     );
   }
