@@ -1,35 +1,21 @@
-import { site } from "@/content/site";
-import { ButtonLink } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
+import { HomeHero } from "@/components/home/HomeHero";
+import { WhatWeDo } from "@/components/home/WhatWeDo";
+import { DarkChapter } from "@/components/home/DarkChapter";
+import { Voices } from "@/components/home/Voices";
+import { JoinCta } from "@/components/home/JoinCta";
 
 /**
- * M1 placeholder Home: proves tokens, fonts, layout and the reveal system.
- * The full story-led Home is built in M2/M3 (PRD F2–F10).
+ * Home, scroll by scroll (DESIGN-DIRECTION.md). M3 adds: Atamu Book preview,
+ * Urhoboland map, retreat countdown, EXCO teaser and the travelling bead.
  */
 export default function HomePage() {
   return (
     <>
-      <section className="container-site py-20 md:py-32">
-        <Reveal>
-          <p data-reveal className="kicker text-coral-600">
-            {site.name} · Estd {site.foundedYear}
-          </p>
-          <h1 data-reveal className="text-h1 mt-6 max-w-[12ch]">
-            Unity <em className="text-teal-700">&amp;</em> Progress.
-          </h1>
-          <p data-reveal className="text-body-l text-ink-soft mt-8 max-w-xl">
-            {site.mission}
-          </p>
-          <div data-reveal className="mt-10 flex flex-wrap gap-3">
-            <ButtonLink href="/join" arrow>
-              Join Atamu
-            </ButtonLink>
-            <ButtonLink href="/our-story" variant="outline">
-              Our story
-            </ButtonLink>
-          </div>
-        </Reveal>
-      </section>
+      <HomeHero />
+      <WhatWeDo />
+      <DarkChapter link={{ href: "/our-story", label: "Read our story" }} />
+      <Voices />
+      <JoinCta />
     </>
   );
 }

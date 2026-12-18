@@ -1,0 +1,86 @@
+"use client";
+
+import Image from "next/image";
+import { useRef } from "react";
+import { img } from "@/content/images";
+import { gsap, useGSAP, prefersReducedMotion, registerGsap } from "@/lib/motion";
+import { StoryLink } from "@/components/ui/Button";
+
+const photo = img("chapter");
+
+/**
+ * Full-bleed dark chapter (PRD F5, ref 06): giant cream words top and bottom
+ * over a dim image; the words drift apart as you scroll.
+ */
+export function DarkChapter({
+  top = "Atamu",
+  bottom = "Erhuvwu",
+  caption = "“Atamuoooo! Erhuvwu!”: the call and answer members have shared since 1991.",
+  link,
+}: {
+  top?: string;
+  bottom?: string;
+  caption?: string;
+  link?: { href: string; label: string };
+}) {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      registerGsap();
+      if (prefersReducedMotion()) return;
+      const st = { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true };
+      gsap.fromTo(
+        "[data-word='top']",
+        { yPercent: 10 },
+        { yPercent: -15, ease: "none", scrollTrigger: st },
+      );
+      gsap.fromTo(
+        "[data-word='bottom']",
+        { yPercent: -10 },
+        { yPercent: 15, ease: "none", scrollTrigger: st },
+      );
+      gsap.fromTo("[data-photo]", { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: st });
+    },
+    { scope: root },
+  );
+
+  return (
+    <section
+      ref={root}
+      aria-label={`${top} ${bottom}`}
+      className="on-dark grain text-cream relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-teal-950"
+    >
+      <div data-photo className="absolute inset-0">
+        <Image src={photo.src} alt={photo.alt} fill sizes="100vw" className="object-cover" />
+      </div>
+      {/* Scrim keeps cream text ≥ 4.5:1 */}
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_54_56/0.82)_0%,rgb(11_54_56/0.35)_40%,rgb(11_54_56/0.35)_60%,rgb(11_54_56/0.85)_100%)]" />
+
+      <p
+        data-word="top"
+        aria-hidden="true"
+        className="font-display text-display-xl text-cream relative z-[2] -mt-[0.06em] text-center leading-[0.85] tracking-[-0.03em] uppercase"
+      >
+        {top}
+      </p>
+
+      <div className="container-site relative z-[2] flex flex-col items-center gap-6 py-10 text-center">
+        <p className="text-body-l text-cream/90 max-w-md">{caption}</p>
+        {link && (
+          <StoryLink href={link.href} light>
+            {link.label}
+          </StoryLink>
+        )}
+      </div>
+
+      <p
+        data-word="bottom"
+        aria-hidden="true"
+        className="font-display text-display-xl text-cream relative z-[2] -mb-[0.12em] text-center leading-[0.85] tracking-[-0.03em] uppercase"
+      >
+        {bottom}
+      </p>
+    </section>
+  );
+}
