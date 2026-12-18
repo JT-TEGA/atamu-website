@@ -43,3 +43,11 @@ Edit → `npm run check` → push to `main` → Vercel deploys.
 
 ## Styleguide
 `/styleguide` shows the design tokens. It is hidden in production.
+
+## Forms and email
+
+- Join (`/join`) and Partner (`/partner`) send two emails each through Resend: a notification to `JOIN_TO_EMAIL` / `PARTNER_TO_EMAIL` (reply-to is the applicant) and an auto-reply to the applicant. Templates are in `src/emails/`.
+- **Local testing without Resend:** leave `RESEND_API_KEY` empty and run `npm run dev`. Submitted emails are printed in the terminal instead of being sent.
+- **Spam guards:** a hidden honeypot field and a signed timestamp (`FORM_SIGNING_SECRET`). Bots, and anything sent less than 3 seconds after the page loads, get a fake success and no email.
+- Until the club domain is verified in Resend, set `EMAIL_FROM="Atamu <onboarding@resend.dev>"`. That sender only delivers to the Resend account owner's own address, so auto-replies to applicants start working once the domain is verified.
+- Analytics events (Vercel Web Analytics, production only): `join_submitted`, `partner_submitted`, `whatsapp_clicked`, `calendar_added`, `video_played`.

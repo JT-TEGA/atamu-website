@@ -8,7 +8,7 @@ import { CurrentYear } from "./CurrentYear";
 
 export function Footer() {
   return (
-    <footer className="on-dark grain text-cream bg-teal-950">
+    <footer data-track-location="footer" className="on-dark grain text-cream bg-teal-950">
       <PatternBand tone="dark" />
       <div className="container-site relative z-[2] grid gap-12 py-16 md:grid-cols-12 md:py-24">
         <div className="md:col-span-5">

@@ -50,6 +50,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       id="mobile-menu"
       ref={panel}
       role="dialog"
+      data-track-location="mobile-menu"
       aria-modal="true"
       aria-label="Menu"
       hidden={!open}

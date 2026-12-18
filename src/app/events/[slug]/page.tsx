@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { events } from "@/content/events";
 import { formatDate } from "@/components/events/EventCard";
 import { StoryLink, ButtonLink } from "@/components/ui/Button";
+import { YouTubeLite } from "@/components/media/YouTubeLite";
 
 export function generateStaticParams() {
   return events.map((e) => ({ slug: e.slug }));
@@ -68,6 +69,11 @@ export default async function EventPage(props: PageProps<"/events/[slug]">) {
             {p}
           </p>
         ))}
+        {e.video && (
+          <div className="pt-4">
+            <YouTubeLite id={e.video.youtubeId} title={e.video.title} poster={e.image} />
+          </div>
+        )}
         {e.source && (
           <p className="text-ink-soft pt-4 text-sm">
             Source:{" "}

@@ -8,7 +8,11 @@ import { Bead } from "./TravellingBead";
 /** Closing call to action. The travelling bead (M3) lands on the Join button. */
 export function JoinCta() {
   return (
-    <section aria-labelledby="join-cta-title" className="pb-24 md:pb-32">
+    <section
+      data-track-location="home-join-cta"
+      aria-labelledby="join-cta-title"
+      className="pb-24 md:pb-32"
+    >
       <PatternBand />
       <Reveal className="container-site pt-20 text-center md:pt-32">
         <div

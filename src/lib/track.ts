@@ -1,12 +1,18 @@
 "use client";
 
+import { track as vercelTrack } from "@vercel/analytics";
+
 /**
- * Analytics events (PRD F18). Wired to Vercel Web Analytics in M5; until then
- * this is a safe no-op so components can call it already.
+ * Analytics events (PRD F18): join_submitted, partner_submitted,
+ * whatsapp_clicked {location}, calendar_added {type}, video_played.
+ * Vercel only records these on production deployments.
  */
 type Props = Record<string, string | number | boolean | null>;
 
 export function track(name: string, props?: Props) {
-  const w = window as Window & { __atamuTrack?: (n: string, p?: Props) => void };
-  w.__atamuTrack?.(name, props);
+  try {
+    vercelTrack(name, props);
+  } catch {
+    // Analytics must never break the page.
+  }
 }

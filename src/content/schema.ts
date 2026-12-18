@@ -106,6 +106,8 @@ export const event = z.object({
   /** Article body, one string per paragraph. */
   body: z.array(z.string()).optional(),
   source: z.object({ label: z.string(), url: z.string().url() }).optional(),
+  /** Optional YouTube video (the 11-character id from the watch URL). */
+  video: z.object({ youtubeId: z.string().regex(/^[\w-]{11}$/), title: z.string() }).optional(),
   image: imageRef,
   featured: z.boolean().optional(),
   placeholder: z.boolean().optional(),

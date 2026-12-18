@@ -73,6 +73,10 @@ export const events = z
         label: "Standard News, 4 May 2023",
         url: "https://standardnews.com.ng/2023/05/04/atamu-social-club-elects-new-executives-and-plans-11th-annual-retreat/",
       },
+      video: {
+        youtubeId: "R8X-6Ejo-ow",
+        title: "Atamu members singing the Urhobo anthem at the 11th Annual Retreat",
+      },
       image: img("finishing"),
     },
     {

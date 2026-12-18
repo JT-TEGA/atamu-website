@@ -4,6 +4,8 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { ClickTracker } from "@/components/providers/ClickTracker";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/content/site";
 
 const display = Instrument_Serif({
@@ -79,6 +81,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
         </SmoothScroll>
+        <ClickTracker />
+        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   );

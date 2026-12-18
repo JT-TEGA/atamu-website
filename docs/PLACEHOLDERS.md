@@ -22,10 +22,16 @@ Running list, kept up to date through discovery and build. Tick each one when th
 ## Events
 - [ ] Next (13th) retreat: date, venue, theme
 
+## Membership and partnership process
+- [ ] "What membership means" (3 points) and "What happens next" (3 steps) on /join: `src/app/join/page.tsx`
+- [ ] Auto-reply "what happens next" steps for Join and Partner emails: `src/emails/AutoReply.tsx`
+- [ ] Partner page programme blurbs: `src/app/partner/page.tsx`
+- [ ] Membership dues / requirements (not shown on the site until confirmed)
+
 ## Media
 - [ ] Hi-res original logo (working logo is an AI redraw, needs client OK)
 - [ ] Real photos to replace placeholder images (7 AI scenes now served from Cloudinary `atamu/placeholders/*`, listed in `src/content/images.ts`)
-- [ ] Which YouTube videos to embed
+- [ ] Which YouTube videos to embed (one in use: Urhobo anthem at the 11th Retreat, R8X-6Ejo-ow, on that event page)
 
 ## Language
 - [ ] Every Urhobo phrase checked by a speaker
