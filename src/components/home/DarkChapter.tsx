@@ -15,12 +15,17 @@ const photo = img("chapter");
 export function DarkChapter({
   top = "Atamu",
   bottom = "Erhuvwu",
-  caption = "“Atamuoooo! Erhuvwu!”: the call and answer members have shared since 1991.",
+  caption = (
+    <>
+      <span lang="urh">“Atamuoooo! Erhuvwu!”</span>: the call and answer members have shared since
+      1991.
+    </>
+  ),
   link,
 }: {
   top?: string;
   bottom?: string;
-  caption?: string;
+  caption?: React.ReactNode;
   link?: { href: string; label: string };
 }) {
   const root = useRef<HTMLElement>(null);
@@ -77,6 +82,7 @@ export function DarkChapter({
       <p
         data-word="bottom"
         aria-hidden="true"
+        lang={bottom === "Erhuvwu" ? "urh" : undefined}
         className="font-display text-display-xl text-cream relative z-[2] -mb-[0.12em] text-center leading-[0.85] tracking-[-0.03em] uppercase"
       >
         {bottom}

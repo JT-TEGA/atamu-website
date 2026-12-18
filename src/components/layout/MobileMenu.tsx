@@ -4,11 +4,18 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import clsx from "clsx";
 import { navLinks, whatsappLink } from "@/lib/nav";
-import { site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 
 /** Full-screen mobile menu (PRD AC1.2): focus moves in, Esc closes, focus returns. */
-export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function MobileMenu({
+  open,
+  onClose,
+  whatsapp,
+}: {
+  open: boolean;
+  onClose: () => void;
+  whatsapp: string;
+}) {
   const panel = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
 
@@ -98,10 +105,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           Join Atamu
         </ButtonLink>
         <ButtonLink
-          href={whatsappLink(
-            site.contact.whatsapp,
-            "Hello Atamu, I'd like to know more about the club.",
-          )}
+          href={whatsappLink(whatsapp, "Hello Atamu, I'd like to know more about the club.")}
           external
           variant="outline-light"
         >

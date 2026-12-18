@@ -40,6 +40,7 @@ export const metadata: Metadata = {
   description:
     "An Urhobo socio-cultural club founded in Lagos in 1991. We gather, we teach, we heal and we fund education across Urhoboland. Join us.",
   applicationName: site.name,
+  alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: site.name, locale: "en_NG" },
   twitter: { card: "summary_large_image" },
   robots:
@@ -74,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SmoothScroll>
-          <Header />
+          <Header whatsapp={site.contact.whatsapp} />
           <main id="main" tabIndex={-1} className="flex-1 pt-20 outline-none md:pt-24">
             {children}
           </main>

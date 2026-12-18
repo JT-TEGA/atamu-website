@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
-import { places } from "@/content/places";
-import { programmes } from "@/content/programmes";
-import type { Place } from "@/content/schema";
+import type { Place, Programme } from "@/content/schema";
 
 /**
  * Clickable Urhoboland map (PRD F7, ref 11). Stylised "clay" illustration in
@@ -99,7 +97,7 @@ function MapArt() {
   );
 }
 
-export function UrhoboMap() {
+export function UrhoboMap({ places, programmes }: { places: Place[]; programmes: Programme[] }) {
   const [active, setActive] = useState<Place["id"] | null>(null);
   const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
   const closeRef = useRef<HTMLButtonElement>(null);

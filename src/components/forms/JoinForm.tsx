@@ -40,7 +40,13 @@ export function JoinForm({ token }: { token: React.ReactNode }) {
     return (
       <SuccessPanel
         location="join-success"
-        title={name ? `Migwo, ${name}! We've received you.` : "Migwo! We've received you."}
+        title={
+          <>
+            <span lang="urh">Migwo</span>
+            {name ? `, ${name}! ` : "! "}
+            We&apos;ve received you.
+          </>
+        }
         body="Check your inbox for a confirmation email. The General Secretary will be in touch soon. Want to say hello now?"
         whatsappUrl={whatsappLink(
           site.contact.whatsapp,

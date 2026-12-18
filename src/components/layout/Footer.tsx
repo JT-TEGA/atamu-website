@@ -14,7 +14,9 @@ export function Footer() {
         <div className="md:col-span-5">
           <Logo light />
           <p className="text-cream/80 mt-6 max-w-sm">{site.mission}</p>
-          <p className="kicker text-coral-200 mt-6">Atamuoooo! Erhuvwu</p>
+          <p lang="urh" className="kicker text-coral-200 mt-6">
+            Atamuoooo! Erhuvwu
+          </p>
         </div>
 
         <nav aria-label="Footer" className="md:col-span-3">

@@ -51,3 +51,19 @@ Edit → `npm run check` → push to `main` → Vercel deploys.
 - **Spam guards:** a hidden honeypot field and a signed timestamp (`FORM_SIGNING_SECRET`). Bots, and anything sent less than 3 seconds after the page loads, get a fake success and no email.
 - Until the club domain is verified in Resend, set `EMAIL_FROM="Atamu <onboarding@resend.dev>"`. That sender only delivers to the Resend account owner's own address, so auto-replies to applicants start working once the domain is verified.
 - Analytics events (Vercel Web Analytics, production only): `join_submitted`, `partner_submitted`, `whatsapp_clicked`, `calendar_added`, `video_played`.
+
+## Tests
+
+- `npm run check`: type check and lint.
+- `npm run build && npm run test:e2e`: Playwright smoke tests (all pages, 404s, forms, calendar, SEO files, mobile menu). First time on a machine: `npx playwright install chromium`.
+- Self-audit against every PRD acceptance criterion: `docs/AUDIT.md`.
+
+## Deploy (Vercel)
+
+1. vercel.com → Add New → Project → import `JT-TEGA/atamu-website` (framework is detected as Next.js).
+2. Settings → Environment Variables: add everything from `.env.example`. Set `NEXT_PUBLIC_SITE_URL` to the real domain and generate `FORM_SIGNING_SECRET` with `openssl rand -hex 32`.
+3. Settings → Analytics: enable Web Analytics.
+4. Settings → Domains: add the club domain and copy the DNS records it shows into the registrar.
+5. Resend → Domains: add the same domain, add its DNS records, then set `EMAIL_FROM="Atamu Social Club <hello@<domain>>"` and redeploy.
+
+Every push to `main` deploys to production; other branches get preview URLs (marked noindex).

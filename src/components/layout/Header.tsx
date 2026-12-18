@@ -9,7 +9,8 @@ import { Logo } from "./Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { MobileMenu } from "./MobileMenu";
 
-export function Header() {
+/** `whatsapp` comes from the server so content (and Zod) stay out of the browser bundle. */
+export function Header({ whatsapp }: { whatsapp: string }) {
   const pathname = usePathname();
   const [condensed, setCondensed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -87,6 +88,7 @@ export function Header() {
       </div>
 
       <MobileMenu
+        whatsapp={whatsapp}
         open={open}
         onClose={() => {
           setOpen(false);

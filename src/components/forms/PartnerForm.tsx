@@ -56,7 +56,13 @@ export function PartnerForm({
     return (
       <SuccessPanel
         location="partner-success"
-        title={name ? `Migwo, ${name}! Thank you.` : "Migwo! Thank you."}
+        title={
+          <>
+            <span lang="urh">Migwo</span>
+            {name ? `, ${name}! ` : "! "}
+            Thank you.
+          </>
+        }
         body="Check your inbox for a confirmation email. An officer will contact you soon to talk about how you'd like to help."
         whatsappUrl={whatsappLink(
           site.contact.whatsapp,

@@ -43,7 +43,7 @@ function Tile({ value, label }: { value: number | null; label: string }) {
         <div className="relative flex h-20 w-[4.6rem] items-center justify-center overflow-hidden rounded-[10px] bg-teal-900 shadow-[inset_0_-2px_0_rgb(0_0_0/0.25),0_12px_24px_-12px_rgb(0_0_0/0.6)] sm:h-28 sm:w-28 md:h-32 md:w-32">
           <span
             key={text}
-            className="font-label text-cream [transform-origin:50%_50%] animate-[flip_0.45s_var(--ease-out-3)] text-[2.75rem] leading-none font-bold sm:text-[4rem] md:text-[4.75rem]"
+            className="font-label text-cream [transform-origin:50%_50%] animate-[flip_0.28s_var(--ease-out-3)] text-[2.75rem] leading-none font-bold sm:text-[4rem] md:text-[4.75rem]"
           >
             {text}
           </span>

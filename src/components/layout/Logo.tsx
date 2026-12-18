@@ -10,7 +10,7 @@ export function Logo({ light, className }: { light?: boolean; className?: string
         alt=""
         width={640}
         height={538}
-        priority
+        preload
         className="h-10 w-auto md:h-11"
         sizes="56px"
       />

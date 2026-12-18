@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import clsx from "clsx";
-import { voices } from "@/content/voices";
+import type { Voice } from "@/content/schema";
 import { img } from "@/content/images";
 
 /** Wrap highlighted phrases in coral spans (PRD AC9.3). */
@@ -25,7 +25,7 @@ function highlight(quote: string, phrases: string[]) {
 const fallbackImages = [img("retreat"), img("lecture")];
 
 /** Split testimonial panels (PRD F9, ref 10). Manual only, never auto-advances. */
-export function Voices() {
+export function Voices({ voices }: { voices: Voice[] }) {
   const [index, setIndex] = useState(0);
   const touchX = useRef<number | null>(null);
   const count = voices.length;

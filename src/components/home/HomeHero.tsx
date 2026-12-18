@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { site } from "@/content/site";
 import { img } from "@/content/images";
 import { ButtonLink } from "@/components/ui/Button";
 import { Bead } from "./TravellingBead";
@@ -16,7 +15,15 @@ const hero = img("hero");
  * Home hero (PRD F2, ref 02 + 07): a rounded card floating on a dark teal
  * backdrop. The photo breaks out of the card's top edge on desktop.
  */
-export function HomeHero() {
+export function HomeHero({
+  name,
+  foundedYear,
+  pillars,
+}: {
+  name: string;
+  foundedYear: number;
+  pillars: string[];
+}) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -50,10 +57,10 @@ export function HomeHero() {
           className="anim-rise shadow-float relative grid overflow-visible rounded-lg bg-[radial-gradient(120%_120%_at_0%_0%,#0e4446_0%,#0b3638_45%,#6a2a22_100%)] md:grid-cols-12"
         >
           {/* Copy */}
-          <div className="text-cream relative z-[3] flex flex-col justify-between gap-10 p-6 pt-8 sm:p-10 md:col-span-7 md:p-14 lg:p-16">
+          <div className="text-cream relative z-[3] flex flex-col justify-between gap-8 p-6 pt-7 sm:gap-10 sm:p-10 md:col-span-7 md:p-14 lg:p-16">
             <div>
               <p data-hero="kicker" style={d(250)} className="anim-rise kicker text-coral-200">
-                {site.name} · Estd {site.foundedYear}
+                {name} · Estd {foundedYear}
               </p>
               <h1 id="hero-title" className="text-h1 mt-6">
                 {words.map((w, i) => (
@@ -96,21 +103,19 @@ export function HomeHero() {
               data-hero="rest"
               style={d(610)}
               aria-label="Our mission"
-              className="anim-rise border-line-light grid grid-cols-3 gap-4 border-t pt-5"
+              className="anim-rise border-line-light grid grid-cols-[auto_auto_auto] justify-between gap-3 border-t pt-5 sm:grid-cols-3 sm:justify-normal sm:gap-4"
             >
-              {site.pillars.map((p, i) => (
+              {pillars.map((p, i) => (
                 <li key={p}>
                   <span className="font-label text-coral-200 block text-sm">#0{i + 1}</span>
-                  <span className="text-cream text-[0.8rem] font-medium break-words sm:text-base">
-                    {p}
-                  </span>
+                  <span className="text-cream text-[0.8rem] font-medium sm:text-base">{p}</span>
                 </li>
               ))}
             </ol>
           </div>
 
           {/* Photo: breaks out of the top of the card on desktop */}
-          <div className="relative min-h-[22rem] md:col-span-5 md:-mt-16 md:min-h-0">
+          <div className="relative min-h-[10rem] sm:min-h-[22rem] md:col-span-5 md:-mt-16 md:min-h-0">
             <div
               data-hero="photo"
               style={d(100)}
@@ -121,7 +126,8 @@ export function HomeHero() {
                   src={hero.src}
                   alt={hero.alt}
                   fill
-                  priority
+                  preload
+                  fetchPriority="high"
                   sizes="(min-width: 768px) 42vw, 100vw"
                   className="object-cover object-[50%_35%]"
                 />

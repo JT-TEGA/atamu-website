@@ -62,7 +62,8 @@ export default async function EventPage(props: PageProps<"/events/[slug]">) {
             src={e.image.src}
             alt={e.image.alt}
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="(min-width: 1024px) 1000px, 100vw"
             className="object-cover"
           />

@@ -9,7 +9,7 @@ export function SuccessPanel({
   whatsappUrl,
   location,
 }: {
-  title: string;
+  title: React.ReactNode;
   body: string;
   whatsappUrl: string;
   location: string;
