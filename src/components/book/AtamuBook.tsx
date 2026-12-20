@@ -131,7 +131,7 @@ function Controls({
         type="button"
         className={btn}
         onClick={onPrev}
-        disabled={index === 0}
+        disabled={index < 0}
         aria-label="Previous page"
       >
         ←
@@ -140,7 +140,7 @@ function Controls({
         className="font-label min-w-[9rem] text-center text-sm tracking-[0.16em] uppercase"
         aria-live="polite"
       >
-        Chapter {index + 1} of {total}
+        {index < 0 ? "Cover" : `Chapter ${index + 1} of ${total}`}
       </p>
       <button
         type="button"
@@ -177,7 +177,8 @@ function PhonePage({ c, n, total }: { c: Chapter; n: number; total: number }) {
 function BookScroll({ chapters }: { chapters: Chapter[] }) {
   const root = useRef<HTMLDivElement>(null);
   const stRef = useRef<ScrollTrigger | null>(null);
-  const [index, setIndex] = useState(0);
+  // -1 while the cover is closed, then 0..total-1
+  const [index, setIndex] = useState(-1);
   const wide = useSyncExternalStore(subscribeMode, getWide, getServerWide);
   const total = chapters.length;
   // leaves: cover + one per chapter except the last (which lies underneath)
@@ -199,7 +200,7 @@ function BookScroll({ chapters }: { chapters: Chapter[] }) {
         // a full screen of scrolling per page turn
         end: () => `+=${window.innerHeight * leaves}`,
         pin: true,
-        scrub: 1,
+        scrub: 0.5,
         animation: tl,
         invalidateOnRefresh: true,
         snap: {
@@ -211,7 +212,7 @@ function BookScroll({ chapters }: { chapters: Chapter[] }) {
         },
         onUpdate: (self) => {
           const turned = Math.round(self.progress * leaves);
-          setIndex(Math.min(total - 1, Math.max(0, turned - 1)));
+          setIndex(Math.min(total - 1, Math.max(-1, turned - 1)));
         },
       });
     },
@@ -222,9 +223,15 @@ function BookScroll({ chapters }: { chapters: Chapter[] }) {
     const st = stRef.current;
     if (!st) return;
     const target = Math.round(st.start + ((i + 1) / leaves) * (st.end - st.start));
-    const lenis = (window as Window & { __lenis?: { scrollTo: (y: number) => void } }).__lenis;
-    if (lenis) lenis.scrollTo(target);
-    else window.scrollTo({ top: target, behavior: "smooth" });
+    // Jump straight to the page; the scrub tween animates the turn (~0.5s),
+    // so the arrows respond instantly instead of slowly scrolling a full screen.
+    const lenis = (
+      window as Window & {
+        __lenis?: { scrollTo: (y: number, o?: { immediate?: boolean; force?: boolean }) => void };
+      }
+    ).__lenis;
+    if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+    else window.scrollTo({ top: target, behavior: "instant" });
   };
 
   return (
@@ -235,7 +242,7 @@ function BookScroll({ chapters }: { chapters: Chapter[] }) {
       aria-label="The Atamu Book: our history in seven chapters. Use the arrow keys to turn pages."
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") goTo(Math.min(total - 1, index + 1));
-        if (e.key === "ArrowLeft") goTo(Math.max(0, index - 1));
+        if (e.key === "ArrowLeft") goTo(Math.max(-1, index - 1));
       }}
       className="flex min-h-[100svh] flex-col items-center justify-center overflow-x-clip pt-20 pb-4 md:pt-24 md:pb-6"
     >
@@ -320,7 +327,7 @@ function BookScroll({ chapters }: { chapters: Chapter[] }) {
       <Controls
         index={index}
         total={total}
-        onPrev={() => goTo(Math.max(0, index - 1))}
+        onPrev={() => goTo(Math.max(-1, index - 1))}
         onNext={() => goTo(Math.min(total - 1, index + 1))}
       />
 
