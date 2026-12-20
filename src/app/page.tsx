@@ -30,6 +30,8 @@ const ngoJsonLd = {
 };
 
 /** Home, scroll by scroll (docs/DESIGN-DIRECTION.md). */
+const realVoices = voices.filter((v) => !v.placeholder);
+
 export default function HomePage() {
   return (
     <TravellingBead>
@@ -48,7 +50,8 @@ export default function HomePage() {
       <BookPreview />
       <WhereWeWork />
       <RetreatCountdown />
-      <Voices voices={voices} />
+      {/* Member quotes show only once real ones are in src/content/voices.ts (placeholder: false) */}
+      {realVoices.length > 0 && <Voices voices={realVoices} />}
       <ExcoTeaser />
       <JoinCta />
     </TravellingBead>

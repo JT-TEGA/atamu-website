@@ -3,7 +3,8 @@ import { voice } from "./schema";
 
 /**
  * Member testimonials (PRD F9). ALL PLACEHOLDERS: written to show the layout.
- * Replace with real, approved quotes from members before launch.
+ * Replace with real, approved quotes from members and set placeholder: false.
+ * The home page hides this section while every quote is a placeholder.
  */
 export const voices = z.array(voice).parse([
   {
