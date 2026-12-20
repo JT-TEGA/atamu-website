@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 export const metadata: Metadata = {
   title: "Members",
   description:
-    "Meet the members of the Atamu Social Club of Nigeria: Urhobo professionals in Lagos and beyond.",
+    "Meet the members of the Atamu Social Club of Nigeria: Urhobo professionals in Lagos and beyond, with their photos, names and titles.",
 };
 
 export default function MembersPage() {
