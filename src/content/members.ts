@@ -18,6 +18,11 @@ const others = z.array(member).parse([
 ]);
 
 export const members = [
-  ...exco.map((p) => ({ name: p.name, title: p.role, photo: p.photo, placeholder: true })),
+  ...exco.map((p) => ({
+    name: p.name,
+    title: p.honour ? `${p.role} · ${p.honour}` : p.role,
+    photo: p.photo,
+    placeholder: p.placeholder,
+  })),
   ...others,
 ];

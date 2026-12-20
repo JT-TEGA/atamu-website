@@ -124,6 +124,8 @@ export type AtamuEvent = z.infer<typeof event>;
 export const person = z.object({
   name: z.string(),
   role: z.string(),
+  /** Rank, office or profession shown under the role, e.g. "Commissioner of Police". */
+  honour: z.string().optional(),
   group: z.enum(["exco", "founder", "past-president", "patron"]),
   term: z.string().optional(),
   photo: imageRef.optional(),

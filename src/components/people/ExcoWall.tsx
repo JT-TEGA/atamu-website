@@ -79,6 +79,7 @@ export function ExcoWall({ exco }: { exco: Person[] }) {
             <Portrait person={p} />
             <p className="mt-4 leading-tight font-semibold">{p.name}</p>
             <p className="kicker text-ink-soft mt-1.5 text-[0.75rem]">{p.role}</p>
+            {p.honour && <p className="text-ink-soft mt-1 text-sm">{p.honour}</p>}
           </li>
         ))}
       </ul>

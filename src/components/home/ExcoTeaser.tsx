@@ -29,7 +29,7 @@ export function ExcoTeaser() {
           className="grid grid-cols-4 gap-2 sm:gap-3 lg:col-span-7"
         >
           {exco.map((p) => (
-            <li key={p.name} title={`${p.name}, ${p.role}`}>
+            <li key={p.name} title={`${p.name}, ${p.role}${p.honour ? `, ${p.honour}` : ""}`}>
               <Portrait person={p} />
               <span className="sr-only">
                 {p.name}, {p.role}

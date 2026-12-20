@@ -4,12 +4,11 @@ import { person } from "./schema";
 /** Leadership (PRD F10). EXCO elected March 2023, confirm with the club before launch. */
 export const people = z.array(person).parse([
   {
-    name: "Matthew Ogagavworia",
+    name: "Chief Victor Avwerosuo Erivwode",
     role: "President",
+    honour: "Commissioner of Police",
     group: "exco",
-    term: "2023 –",
     order: 1,
-    placeholder: true,
   },
   {
     name: "Dr. Benson Uwheru",
