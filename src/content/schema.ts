@@ -43,6 +43,9 @@ export const site = z.object({
   tagline: z.string(),
   vision: z.string(),
   mission: z.string(),
+  aims: z.string(),
+  focusAreas: z.array(z.string()).min(1),
+  eligibility: z.array(z.string()).min(1),
   pillars: z.array(z.string()).length(3),
   values: z.array(z.string()),
   contact: z.object({

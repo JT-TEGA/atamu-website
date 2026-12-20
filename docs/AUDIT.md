@@ -254,3 +254,12 @@ Legend: ✅ pass · ⚠️ pass with a note or partial · ❌ fail
    - Verify it in Resend; until then, auto-replies only reach the Resend account owner.
    - Set the env vars in Vercel and connect the GitHub repo.
 5. **Images:** the 7 AI placeholders have not been reviewed by the client yet.
+
+## Changes after review (20 Dec 2026)
+
+- Home hero redesigned: full-bleed photo card (new AI placeholder `hero-wide`) with a split "Unity & / Progress." headline.
+- AC3.2 changed at the client's request: phones now get the travelling bead and the page-turning book (single-page on phones, two-page spread on tablet/desktop). Reduced motion still gets the static list.
+- Book scroll is now one screen of scrolling per page and snaps to whole pages.
+- Mobile menu is portalled to `<body>` so it opens full-screen at any scroll position.
+- "ATAMU / ERHUVWU" chapter fits one screen on phone and desktop.
+- Added club aims, four focus areas (Our Story, What We Do) and join eligibility (adult, financially independent or stable).

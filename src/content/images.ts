@@ -20,6 +20,13 @@ const images = {
     height: 2048,
     placeholder: true,
   },
+  heroWide: {
+    src: `${CLD}/hero-wide.jpg`,
+    alt: "A man in white attire and coral beads, seen from behind, looking out over a Delta river at dusk",
+    width: 2048,
+    height: 1152,
+    placeholder: true,
+  },
   chapter: {
     src: `${CLD}/chapter.jpg`,
     alt: "Strands of coral beads on white cloth and a carved stool in warm, low light",

@@ -1,3 +1,4 @@
+import { programmes } from "@/content/programmes";
 import { voices } from "@/content/voices";
 import { HomeHero } from "@/components/home/HomeHero";
 import { WhatWeDo } from "@/components/home/WhatWeDo";
@@ -36,7 +37,12 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ngoJsonLd).replace(/</g, "\\u003c") }}
       />
-      <HomeHero name={site.name} foundedYear={site.foundedYear} pillars={site.pillars} />
+      <HomeHero
+        name={site.name}
+        foundedYear={site.foundedYear}
+        pillars={site.pillars}
+        links={programmes.map((p) => ({ href: `/what-we-do#${p.slug}`, label: p.title }))}
+      />
       <WhatWeDo />
       <DarkChapter link={{ href: "/our-story", label: "Read our story" }} />
       <BookPreview />

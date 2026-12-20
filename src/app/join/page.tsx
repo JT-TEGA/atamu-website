@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const meaning = [
   "A network of Urhobo professionals in Lagos and around the world.",
   "A seat at the annual retreat, Atamu Day and the club's meetings.",
-  "A hand in real work: scholarships, medical outreach and mentoring the next generation.",
+  "A hand in real work: education support, medical support, human capital development and cultural book publications.",
 ];
 
 const steps = [
@@ -56,6 +56,20 @@ export default function JoinPage() {
       <section className="container-site grid gap-12 pb-24 md:pb-32 lg:grid-cols-12 lg:gap-16">
         <Reveal as="aside" className="order-2 lg:order-1 lg:col-span-5">
           <h2 data-reveal className="kicker text-coral-600">
+            Who can join
+          </h2>
+          <ul data-reveal className="mt-6 grid gap-4">
+            {site.eligibility.map((m) => (
+              <li key={m} className="flex gap-4">
+                <span aria-hidden="true" className="mt-1 font-semibold text-teal-700">
+                  ✓
+                </span>
+                <span className="text-body-l">{m}</span>
+              </li>
+            ))}
+          </ul>
+
+          <h2 data-reveal className="kicker text-coral-600 mt-14">
             What membership means
           </h2>
           <ul data-reveal className="mt-6 grid gap-4">

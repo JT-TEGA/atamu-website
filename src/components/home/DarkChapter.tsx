@@ -37,13 +37,13 @@ export function DarkChapter({
       const st = { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true };
       gsap.fromTo(
         "[data-word='top']",
-        { yPercent: 10 },
-        { yPercent: -15, ease: "none", scrollTrigger: st },
+        { yPercent: 12 },
+        { yPercent: -6, ease: "none", scrollTrigger: st },
       );
       gsap.fromTo(
         "[data-word='bottom']",
-        { yPercent: -10 },
-        { yPercent: 15, ease: "none", scrollTrigger: st },
+        { yPercent: -12 },
+        { yPercent: 6, ease: "none", scrollTrigger: st },
       );
       gsap.fromTo("[data-photo]", { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: st });
     },
@@ -54,7 +54,7 @@ export function DarkChapter({
     <section
       ref={root}
       aria-label={`${top} ${bottom}`}
-      className="on-dark grain text-cream relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-teal-950"
+      className="on-dark grain text-cream relative flex min-h-[calc(100svh-5rem)] flex-col justify-between overflow-hidden bg-teal-950 py-10 md:min-h-[calc(100svh-6rem)] md:py-14"
     >
       <div data-photo className="absolute inset-0">
         <Image src={photo.src} alt={photo.alt} fill sizes="100vw" className="object-cover" />
@@ -65,12 +65,12 @@ export function DarkChapter({
       <p
         data-word="top"
         aria-hidden="true"
-        className="font-display text-display-xl text-cream relative z-[2] -mt-[0.06em] text-center leading-[0.85] tracking-[-0.03em] uppercase"
+        className="font-display text-cream relative z-[2] px-4 text-center text-[clamp(3.5rem,17.5vw,19rem)] leading-[0.9] tracking-[-0.02em] uppercase"
       >
         {top}
       </p>
 
-      <div className="container-site relative z-[2] flex flex-col items-center gap-6 py-10 text-center">
+      <div className="container-site relative z-[2] flex flex-col items-center gap-6 py-8 text-center">
         <p className="text-body-l text-cream/90 max-w-md">{caption}</p>
         {link && (
           <StoryLink href={link.href} light>
@@ -83,7 +83,7 @@ export function DarkChapter({
         data-word="bottom"
         aria-hidden="true"
         lang={bottom === "Erhuvwu" ? "urh" : undefined}
-        className="font-display text-display-xl text-cream relative z-[2] -mb-[0.12em] text-center leading-[0.85] tracking-[-0.03em] uppercase"
+        className="font-display text-cream relative z-[2] px-4 text-center text-[clamp(3.5rem,17.5vw,19rem)] leading-[0.9] tracking-[-0.02em] uppercase"
       >
         {bottom}
       </p>

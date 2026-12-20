@@ -57,6 +57,22 @@ export default function OurStoryPage() {
         </Reveal>
         <Reveal className="mt-20">
           <p data-reveal className="kicker text-coral-600">
+            How we do it
+          </p>
+          <p data-reveal className="text-body-l text-ink-soft mt-4 max-w-2xl">
+            {site.aims}
+          </p>
+          <ul className="mt-8 grid gap-px overflow-hidden rounded-lg sm:grid-cols-2 lg:grid-cols-4">
+            {site.focusAreas.map((f, i) => (
+              <li data-reveal key={f} className="bg-cream-deep p-6">
+                <span className="font-label text-coral-600 text-sm tracking-widest">0{i + 1}</span>
+                <span className="font-display text-h3 mt-3 block">{f}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal className="mt-20">
+          <p data-reveal className="kicker text-coral-600">
             What we stand for
           </p>
           <ul className="mt-6 flex flex-wrap gap-3">

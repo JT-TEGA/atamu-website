@@ -3,7 +3,7 @@
 Running list, kept up to date through discovery and build. Tick each one when the real value is in.
 
 ## Membership
-- [ ] Who can join (eligibility, any age limit). Placeholder: "Urhobo professionals and business people in Lagos and the diaspora", no age stated
+- [x] Who can join: adult, financially independent or stable (Tega, 20 Dec 2026). In `site.eligibility`, shown on /join
 - [ ] How joining works (sponsor, screening, induction). Placeholder: generic "submit, we contact you, you attend a meeting"
 - [ ] Registration fee and annual dues. Placeholder: "shared on contact"
 
@@ -30,6 +30,7 @@ Running list, kept up to date through discovery and build. Tick each one when th
 
 ## Media
 - [ ] Hi-res original logo (working logo is an AI redraw, needs client OK)
+- [ ] New AI hero image `atamu/placeholders/hero-wide` (home hero background)
 - [ ] Real photos to replace placeholder images (7 AI scenes now served from Cloudinary `atamu/placeholders/*`, listed in `src/content/images.ts`)
 - [ ] Which YouTube videos to embed (one in use: Urhobo anthem at the 11th Retreat, R8X-6Ejo-ow, on that event page)
 

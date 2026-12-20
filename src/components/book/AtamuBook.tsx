@@ -5,7 +5,7 @@ import clsx from "clsx";
 import type { Chapter } from "@/content/schema";
 import { gsap, ScrollTrigger, useGSAP, registerGsap } from "@/lib/motion";
 
-type Mode = "list" | "swipe" | "scroll";
+type Mode = "list" | "scroll";
 
 // Which version of the book this device gets (PRD AC6.2, AC6.4, AC6.5).
 function subscribeMode(cb: () => void) {
@@ -14,10 +14,11 @@ function subscribeMode(cb: () => void) {
   return () => qs.forEach((q) => q.removeEventListener("change", cb));
 }
 function getMode(): Mode {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return "list";
-  return matchMedia("(min-width: 768px)").matches ? "scroll" : "swipe";
+  return matchMedia("(prefers-reduced-motion: reduce)").matches ? "list" : "scroll";
 }
 const getServerMode = (): Mode => "list";
+const getWide = () => matchMedia("(min-width: 768px)").matches;
+const getServerWide = () => true;
 
 /* ---------- page faces ---------------------------------------------------- */
 
@@ -154,57 +155,30 @@ function Controls({
   );
 }
 
-/** Phones: one page at a time, swipe or buttons, simple 2D flip. */
-function BookSwipe({ chapters }: { chapters: Chapter[] }) {
-  const [i, setI] = useState(0);
-  const [dir, setDir] = useState<1 | -1>(1);
-  const startX = useRef<number | null>(null);
-  const go = (d: 1 | -1) => {
-    const next = i + d;
-    if (next < 0 || next >= chapters.length) return;
-    setDir(d);
-    setI(next);
-  };
-  const c = chapters[i];
+/** Phones: one page carrying the year band and the chapter text. */
+function PhonePage({ c, n, total }: { c: Chapter; n: number; total: number }) {
   return (
-    <div>
-      <div
-        className="relative mx-auto max-w-md [perspective:1200px]"
-        onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
-        onTouchEnd={(e) => {
-          if (startX.current === null) return;
-          const dx = e.changedTouches[0].clientX - startX.current;
-          if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
-          startX.current = null;
-        }}
-      >
-        <article
-          key={i}
-          className={clsx(
-            "shadow-float [transform-origin:left_center] overflow-hidden rounded-lg",
-            dir === 1
-              ? "animate-[page-in_0.5s_var(--ease-out-3)]"
-              : "animate-[page-back_0.5s_var(--ease-out-3)]",
-          )}
-        >
-          <div className="h-44">
-            <YearPage c={c} n={i + 1} />
-          </div>
-          <div className="bg-cream min-h-[17rem]">
-            <TextPage c={c} n={i + 1} total={chapters.length} />
-          </div>
-        </article>
+    <div className="flex h-full flex-col">
+      <div className="h-[34%] shrink-0">
+        <YearPage c={c} n={n} />
       </div>
-      <Controls index={i} total={chapters.length} onPrev={() => go(-1)} onNext={() => go(1)} />
+      <div className="bg-cream min-h-0 flex-1">
+        <TextPage c={c} n={n} total={total} />
+      </div>
     </div>
   );
 }
 
-/** Desktop/tablet: pinned, scroll-scrubbed 3D page turns. */
+/**
+ * Pinned 3D page turns on every device. Desktop/tablet: a two-page spread.
+ * Phones: a single page that turns around its left edge. Scrolling settles on
+ * one page at a time (snap), so a small scroll never leaves a page half-turned.
+ */
 function BookScroll({ chapters }: { chapters: Chapter[] }) {
   const root = useRef<HTMLDivElement>(null);
   const stRef = useRef<ScrollTrigger | null>(null);
   const [index, setIndex] = useState(0);
+  const wide = useSyncExternalStore(subscribeMode, getWide, getServerWide);
   const total = chapters.length;
   // leaves: cover + one per chapter except the last (which lies underneath)
   const leaves = total;
@@ -213,18 +187,28 @@ function BookScroll({ chapters }: { chapters: Chapter[] }) {
     () => {
       registerGsap();
       const leafEls = gsap.utils.toArray<HTMLElement>("[data-leaf]");
-      const tl = gsap.timeline({ defaults: { ease: "power1.inOut", duration: 1 } });
+      const tl = gsap.timeline({ defaults: { ease: "power2.inOut", duration: 1 } });
       leafEls.forEach((el, i) => {
-        tl.to(el, { rotateY: -180, zIndex: i + 1 }, i);
+        // the turn uses the middle 80% of its slot, so each page rests a moment
+        tl.to(el, { rotateY: -180, zIndex: i + 1, duration: 0.8 }, i + 0.1);
       });
+      tl.set({}, {}, leaves); // keep the slots exactly 1 long
       stRef.current = ScrollTrigger.create({
         trigger: root.current,
         start: "top top",
-        end: () => `+=${window.innerHeight * (leaves * 0.75)}`,
+        // a full screen of scrolling per page turn
+        end: () => `+=${window.innerHeight * leaves}`,
         pin: true,
-        scrub: 0.6,
+        scrub: 1,
         animation: tl,
         invalidateOnRefresh: true,
+        snap: {
+          snapTo: 1 / leaves,
+          duration: { min: 0.35, max: 0.8 },
+          delay: 0.08,
+          ease: "power2.inOut",
+          inertia: false,
+        },
         onUpdate: (self) => {
           const turned = Math.round(self.progress * leaves);
           setIndex(Math.min(total - 1, Math.max(0, turned - 1)));
@@ -237,7 +221,7 @@ function BookScroll({ chapters }: { chapters: Chapter[] }) {
   const goTo = (i: number) => {
     const st = stRef.current;
     if (!st) return;
-    const target = st.start + ((i + 1) / leaves) * (st.end - st.start) - 2;
+    const target = Math.round(st.start + ((i + 1) / leaves) * (st.end - st.start));
     const lenis = (window as Window & { __lenis?: { scrollTo: (y: number) => void } }).__lenis;
     if (lenis) lenis.scrollTo(target);
     else window.scrollTo({ top: target, behavior: "smooth" });
@@ -253,32 +237,66 @@ function BookScroll({ chapters }: { chapters: Chapter[] }) {
         if (e.key === "ArrowRight") goTo(Math.min(total - 1, index + 1));
         if (e.key === "ArrowLeft") goTo(Math.max(0, index - 1));
       }}
-      className="flex min-h-[100svh] flex-col items-center justify-center pt-24 pb-6"
+      className="flex min-h-[100svh] flex-col items-center justify-center overflow-x-clip pt-20 pb-4 md:pt-24 md:pb-6"
     >
-      <div className="relative aspect-[2/1.25] w-full max-w-[min(1100px,calc((100svh-13rem)*1.6))] [perspective:3600px]">
-        {/* left base page */}
-        <div className="bg-cream-deep shadow-float absolute inset-y-0 left-0 w-1/2 overflow-hidden rounded-l-lg">
-          <div className="text-ink/30 flex h-full items-center justify-center p-10 text-center">
-            <p className="font-display text-h3">Atamu r&apos;Urhobo</p>
+      <div
+        className={clsx(
+          "relative w-full",
+          wide
+            ? "aspect-[2/1.25] max-w-[min(1100px,calc((100svh-13rem)*1.6))] [perspective:3600px]"
+            : "aspect-[3/4.3] max-w-[min(26rem,calc((100svh-12rem)*0.7))] [perspective:1800px]",
+        )}
+      >
+        {wide ? (
+          <>
+            {/* left base page */}
+            <div className="bg-cream-deep shadow-float absolute inset-y-0 left-0 w-1/2 overflow-hidden rounded-l-lg">
+              <div className="text-ink/30 flex h-full items-center justify-center p-10 text-center">
+                <p className="font-display text-h3">Atamu r&apos;Urhobo</p>
+              </div>
+            </div>
+            {/* right base page: last chapter */}
+            <div className="bg-cream shadow-float absolute inset-y-0 right-0 w-1/2 overflow-hidden rounded-r-lg">
+              <TextPage c={chapters[total - 1]} n={total} total={total} />
+            </div>
+          </>
+        ) : (
+          <div className="shadow-float absolute inset-0 overflow-hidden rounded-lg">
+            <PhonePage c={chapters[total - 1]} n={total} total={total} />
           </div>
-        </div>
-        {/* right base page: last chapter */}
-        <div className="bg-cream shadow-float absolute inset-y-0 right-0 w-1/2 overflow-hidden rounded-r-lg">
-          <TextPage c={chapters[total - 1]} n={total} total={total} />
-        </div>
+        )}
 
         {/* leaves (right half), each flips around the spine */}
         {Array.from({ length: leaves }).map((_, i) => {
-          const front = i === 0 ? <Cover /> : <TextPage c={chapters[i - 1]} n={i} total={total} />;
-          const back = <YearPage c={chapters[i]} n={i + 1} />;
+          const front =
+            i === 0 ? (
+              <Cover />
+            ) : wide ? (
+              <TextPage c={chapters[i - 1]} n={i} total={total} />
+            ) : (
+              <PhonePage c={chapters[i - 1]} n={i} total={total} />
+            );
+          const back = wide ? (
+            <YearPage c={chapters[i]} n={i + 1} />
+          ) : (
+            <div className="bg-cream-deep h-full" />
+          );
           return (
             <div
               key={i}
               data-leaf
               style={{ zIndex: leaves - i }}
-              className="absolute inset-y-0 right-0 w-1/2 [transform-origin:left_center] [transform-style:preserve-3d]"
+              className={clsx(
+                "absolute inset-y-0 right-0 [transform-origin:left_center] [transform-style:preserve-3d]",
+                wide ? "w-1/2" : "w-full",
+              )}
             >
-              <div className="bg-cream absolute inset-0 overflow-hidden rounded-r-lg shadow-[inset_12px_0_24px_-16px_rgb(0_0_0/0.25)] [backface-visibility:hidden]">
+              <div
+                className={clsx(
+                  "bg-cream absolute inset-0 overflow-hidden shadow-[inset_12px_0_24px_-16px_rgb(0_0_0/0.25)] [backface-visibility:hidden]",
+                  wide ? "rounded-r-lg" : "rounded-lg",
+                )}
+              >
                 {front}
               </div>
               <div className="absolute inset-0 [transform:rotateY(180deg)] overflow-hidden rounded-l-lg [backface-visibility:hidden]">
@@ -290,7 +308,12 @@ function BookScroll({ chapters }: { chapters: Chapter[] }) {
         {/* spine */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-1/2 z-[50] w-8 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgb(0_0_0/0.12),transparent)]"
+          className={clsx(
+            "pointer-events-none absolute inset-y-0 z-[50] bg-[linear-gradient(90deg,transparent,rgb(0_0_0/0.12),transparent)]",
+            wide
+              ? "left-1/2 w-8 -translate-x-1/2"
+              : "left-0 w-4 bg-[linear-gradient(90deg,rgb(0_0_0/0.18),transparent)]",
+          )}
         />
       </div>
 
@@ -323,6 +346,5 @@ function BookScroll({ chapters }: { chapters: Chapter[] }) {
 export function AtamuBook({ chapters }: { chapters: Chapter[] }) {
   const mode = useSyncExternalStore(subscribeMode, getMode, getServerMode);
   if (mode === "scroll") return <BookScroll chapters={chapters} />;
-  if (mode === "swipe") return <BookSwipe chapters={chapters} />;
   return <BookList chapters={chapters} />;
 }

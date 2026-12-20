@@ -20,18 +20,16 @@ export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Desktop-class device: fine pointer + wide enough for the big scenes. */
+/** Any device that can afford scroll animation (phones included; not data saver). */
 export function isRichMotionDevice() {
   if (typeof window === "undefined") return false;
-  const fine = window.matchMedia("(pointer: fine)").matches;
-  const wide = window.matchMedia("(min-width: 768px)").matches;
   const nav = navigator as Navigator & {
     connection?: { saveData?: boolean };
     hardwareConcurrency?: number;
   };
   const saveData = nav.connection?.saveData === true;
-  const weak = (nav.hardwareConcurrency ?? 8) <= 4;
-  return wide && !saveData && !(weak && !fine);
+  const weak = (nav.hardwareConcurrency ?? 8) <= 2;
+  return !saveData && !weak;
 }
 
 export { gsap, ScrollTrigger, Flip, useGSAP };

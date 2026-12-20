@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import clsx from "clsx";
 import { programmes } from "@/content/programmes";
+import { site } from "@/content/site";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -14,6 +15,11 @@ export const metadata: Metadata = {
     "Annual retreats, a finishing school for young people, free medical outreach, a ₦100m education fund and the Atamu Day lectures.",
 };
 
+const listOf = (xs: string[]) =>
+  xs.length < 2
+    ? (xs[0] ?? "").toLowerCase()
+    : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`.toLowerCase();
+
 export default function WhatWeDoPage() {
   return (
     <>
@@ -24,7 +30,7 @@ export default function WhatWeDoPage() {
             We gather. We teach. <em className="text-teal-700">We heal.</em>
           </>
         }
-        intro="Five programmes, run by members, for the people of Urhoboland."
+        intro={`We work for the socio-cultural development of the Urhobo Nation through ${listOf(site.focusAreas)}. Five programmes, run by members, carry that work.`}
       >
         <ul className="flex flex-wrap gap-2">
           {programmes.map((p) => (

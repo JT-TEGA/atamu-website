@@ -23,7 +23,7 @@ export function Bead({ className, staticBead }: { className?: string; staticBead
 /**
  * The thread through the home page (PRD F3, ref 12): one bead travels from the
  * hero through each [data-bead-anchor] to the Join button as you scroll.
- * Desktop/tablet only; phones and reduced motion keep the two static beads.
+ * Every device except reduced motion / data saver, which keep the static beads.
  */
 export function TravellingBead({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -93,7 +93,7 @@ export function TravellingBead({ children }: { children: React.ReactNode }) {
       {children}
       <div
         ref={bead}
-        className="invisible absolute top-0 left-0 z-[40] hidden md:block"
+        className="invisible absolute top-0 left-0 z-[40]"
         style={{ willChange: "transform" }}
       >
         <Bead />

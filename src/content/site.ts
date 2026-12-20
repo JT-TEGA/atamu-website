@@ -14,6 +14,15 @@ export const site = siteSchema.parse({
     "To be the leading socio-cultural organization championing unity and sustainable development of the Urhobo Nation.",
   mission:
     "We will provide a platform for the promotion of unity, growth and development of the Urhobo Nation through interaction, empowerment and advocacy.",
+  // From the club (Tega, 20 Dec 2026)
+  aims: "We work for the socio-cultural development of the Urhobo Nation through schemes and programmes in four areas.",
+  focusAreas: [
+    "Education support",
+    "Medical support",
+    "Human capital development",
+    "Cultural book publications",
+  ],
+  eligibility: ["Be an adult", "Be financially independent or stable"],
   pillars: ["Interaction", "Empowerment", "Advocacy"],
   values: [
     "Integrity",
