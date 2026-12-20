@@ -14,7 +14,13 @@ export function initials(name: string) {
 }
 
 /** Portrait or monogram (PRD AC10.2): never a broken image or stock face. */
-export function Portrait({ person, className }: { person: Person; className?: string }) {
+export function Portrait({
+  person,
+  className,
+}: {
+  person: Pick<Person, "name" | "photo">;
+  className?: string;
+}) {
   return (
     <div
       className={clsx(
@@ -49,38 +55,33 @@ export function Portrait({ person, className }: { person: Person; className?: st
   );
 }
 
-const LETTERS = ["E", "X", "C", "O"] as const;
-
-/** EXCO letter wall (PRD F10, ref 04): two executives per giant coral letter. */
+/**
+ * Executive Committee (PRD F10): the full title as a large two-line wordmark,
+ * then the committee as portrait cards. Fits any width without overlapping.
+ */
 export function ExcoWall({ exco }: { exco: Person[] }) {
-  const groups = LETTERS.map((l, i) => ({ letter: l, people: exco.slice(i * 2, i * 2 + 2) }));
-
   return (
     <div>
-      <ol
-        className="grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4 lg:gap-x-6"
-        aria-label="Executive committee"
+      <p
+        aria-hidden="true"
+        className="font-display text-coral-600 text-[clamp(3.25rem,11vw,10rem)] leading-[0.85] tracking-[-0.02em] select-none"
       >
-        {groups.map(({ letter, people }) => (
-          <li key={letter} className="relative">
-            <span
-              aria-hidden="true"
-              className="font-display text-coral-600 block text-center text-[clamp(10rem,40vw,22rem)] leading-[0.78] select-none lg:text-[clamp(12rem,20vw,22rem)]"
-            >
-              {letter}
-            </span>
-            <ul className="relative -mt-[38%] grid grid-cols-2 gap-2 px-1 sm:gap-3">
-              {people.map((p) => (
-                <li key={p.name} className="text-center">
-                  <Portrait person={p} />
-                  <p className="mt-3 text-[0.92rem] leading-tight font-semibold">{p.name}</p>
-                  <p className="kicker text-ink-soft mt-1 text-[0.72rem]">{p.role}</p>
-                </li>
-              ))}
-            </ul>
+        Executive
+        <br />
+        <em className="text-teal-700">Committee</em>
+      </p>
+      <ul
+        className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 md:mt-16 lg:grid-cols-4 lg:gap-x-8"
+        aria-label="Executive Committee"
+      >
+        {exco.map((p) => (
+          <li key={p.name}>
+            <Portrait person={p} />
+            <p className="mt-4 leading-tight font-semibold">{p.name}</p>
+            <p className="kicker text-ink-soft mt-1.5 text-[0.75rem]">{p.role}</p>
           </li>
         ))}
-      </ol>
+      </ul>
     </div>
   );
 }

@@ -42,8 +42,8 @@ export function Header({ whatsapp }: { whatsapp: string }) {
       <div className="container-site flex items-center justify-between gap-6">
         <Logo />
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+        <nav aria-label="Main" className="hidden xl:block">
+          <ul className="flex items-center gap-6 2xl:gap-8">
             {navLinks.map((l) => {
               const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
               return (
@@ -52,7 +52,7 @@ export function Header({ whatsapp }: { whatsapp: string }) {
                     href={l.href}
                     aria-current={active ? "page" : undefined}
                     className={clsx(
-                      "kicker hover:text-coral-600 relative py-2 transition-colors",
+                      "kicker hover:text-coral-600 relative py-2 whitespace-nowrap transition-colors",
                       active ? "text-coral-600" : "text-ink",
                     )}
                   >
@@ -73,7 +73,7 @@ export function Header({ whatsapp }: { whatsapp: string }) {
           <button
             ref={menuButton}
             type="button"
-            className="border-ink/20 flex h-12 w-12 items-center justify-center rounded-full border lg:hidden"
+            className="border-ink/20 flex h-12 w-12 items-center justify-center rounded-full border xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label="Open menu"

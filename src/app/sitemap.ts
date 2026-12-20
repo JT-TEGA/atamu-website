@@ -7,6 +7,7 @@ const pages = [
   "/our-story",
   "/what-we-do",
   "/leadership",
+  "/members",
   "/events",
   "/join",
   "/partner",

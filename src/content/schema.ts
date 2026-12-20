@@ -132,6 +132,14 @@ export const person = z.object({
 });
 export type Person = z.infer<typeof person>;
 
+export const member = z.object({
+  name: z.string(),
+  title: z.string(),
+  photo: imageRef.optional(),
+  placeholder: z.boolean().optional(),
+});
+export type Member = z.infer<typeof member>;
+
 export const voice = z.object({
   quote: z.string(),
   highlight: z.array(z.string()),

@@ -31,6 +31,7 @@ Running list, kept up to date through discovery and build. Tick each one when th
 ## Media
 - [ ] Hi-res original logo (working logo is an AI redraw, needs client OK)
 - [ ] New AI hero image `atamu/placeholders/hero-wide` (home hero background)
+- [ ] Full member list for /members (name, title, photo each): `src/content/members.ts`. Only the Executive Committee is listed for now
 - [ ] Real photos to replace placeholder images (7 AI scenes now served from Cloudinary `atamu/placeholders/*`, listed in `src/content/images.ts`)
 - [ ] Which YouTube videos to embed (one in use: Urhobo anthem at the 11th Retreat, R8X-6Ejo-ow, on that event page)
 

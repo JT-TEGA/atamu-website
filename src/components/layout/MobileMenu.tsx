@@ -75,7 +75,7 @@ export function MobileMenu({
       hidden={!open}
       data-lenis-prevent
       className={clsx(
-        "on-dark grain text-cream fixed inset-0 z-[60] flex h-[100dvh] flex-col overflow-y-auto overscroll-contain bg-teal-950 lg:hidden",
+        "on-dark grain text-cream fixed inset-0 z-[60] flex h-[100dvh] flex-col overflow-y-auto overscroll-contain bg-teal-950 xl:hidden",
       )}
     >
       <div className="container-site flex items-center justify-between py-4">

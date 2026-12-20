@@ -2,6 +2,7 @@ export const navLinks = [
   { href: "/our-story", label: "Our Story" },
   { href: "/what-we-do", label: "What We Do" },
   { href: "/leadership", label: "Leadership" },
+  { href: "/members", label: "Members" },
   { href: "/events", label: "Events" },
   { href: "/partner", label: "Partner" },
   { href: "/contact", label: "Contact" },
