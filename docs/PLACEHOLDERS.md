@@ -33,6 +33,7 @@ Running list, kept up to date through discovery and build. Tick each one when th
 - [ ] New AI hero image `atamu/placeholders/hero-wide` (home hero background)
 - [ ] Full member list for /members (name, title, photo each): `src/content/members.ts`. Only the Executive Committee is listed for now
 - [x] President: Chief Victor Avwerosuo Erivwode, Commissioner of Police (Tega, 20 Dec 2026). Rest of the Executive Committee still from Mar 2023 news, confirm
+- [ ] Gallery photos and albums for /gallery: `src/content/gallery.ts` (AI placeholders now)
 - [ ] Real photos to replace placeholder images (7 AI scenes now served from Cloudinary `atamu/placeholders/*`, listed in `src/content/images.ts`)
 - [ ] Which YouTube videos to embed (one in use: Urhobo anthem at the 11th Retreat, R8X-6Ejo-ow, on that event page)
 

@@ -7,6 +7,7 @@ const routes = [
   "/leadership",
   "/members",
   "/events",
+  "/gallery",
   "/events/11th-annual-retreat-ekpobaro-2023",
   "/join",
   "/partner",

@@ -134,6 +134,17 @@ export const person = z.object({
 });
 export type Person = z.infer<typeof person>;
 
+export const galleryAlbum = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  /** e.g. "May 2023" or "2024" */
+  when: z.string().optional(),
+  place: z.string().optional(),
+  photos: z.array(imageRef.extend({ caption: z.string().optional() })).min(1),
+});
+export type GalleryAlbum = z.infer<typeof galleryAlbum>;
+export type GalleryPhoto = GalleryAlbum["photos"][number];
+
 export const member = z.object({
   name: z.string(),
   title: z.string(),
